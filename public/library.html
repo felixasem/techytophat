@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#031010">
+  <title>TechyTopHat | Library</title>
+  <meta name="description" content="Ready-to-use prompts, copyable AI workflows, starter templates, and companion kits from every TechyTopHat video.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Saira+Semi+Condensed:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/" aria-label="TechyTopHat home">
+        <span class="brand-mark" data-brand-mark data-size="30"></span>
+        <span>techytophat</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Main navigation">
+        <a class="nav-pill active" href="/library" aria-current="page">
+          <span>Library</span>
+          <span id="nav-library-count" class="pill-count">--</span>
+        </a>
+        <a class="nav-pill" href="/tools">
+          <span>AI Tools</span>
+          <span id="nav-tools-count" class="pill-count">--</span>
+        </a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+        <button id="member-menu-btn" type="button" class="member-pill" aria-label="Open member profile">Member</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <section class="page-hero">
+      <div class="page-hero-copy">
+        <span class="eyebrow">TechyTopHat Vault</span>
+        <h1 class="page-title">Prompts, Workflows &amp; Video Kits</h1>
+        <p class="page-desc">Copy-paste prompts with live variable fill, step-by-step automation blueprints, and companion kits from every video.</p>
+      </div>
+      <div class="page-hero-actions">
+        <a href="/tools" class="btn btn-outline">Browse AI Tools &rarr;</a>
+      </div>
+    </section>
+
+    <section class="controls-panel" aria-label="Filter and search library resources">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <label for="library-search" class="sr-only">Search library resources</label>
+          <input id="library-search" type="search" class="search-input" placeholder="Search prompts, workflows, video kits (e.g. RAG, n8n, MCP, security)..." autocomplete="off">
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+
+        <label for="library-topic" class="sr-only">Filter by topic</label>
+        <select id="library-topic" class="filter-select">
+          <option value="All">All Topics</option>
+        </select>
+
+        <label for="library-difficulty" class="sr-only">Filter by difficulty</label>
+        <select id="library-difficulty" class="filter-select">
+          <option value="All">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Builder">Builder</option>
+        </select>
+
+        <label for="library-sort" class="sr-only">Sort resources</label>
+        <select id="library-sort" class="filter-select">
+          <option value="featured">Sort: Featured</option>
+          <option value="newest">Sort: Latest Drops</option>
+          <option value="popular">Sort: Most Saved</option>
+          <option value="title">Sort: A &rarr; Z</option>
+        </select>
+      </div>
+
+      <div id="type-chips" class="chip-bar" role="group" aria-label="Resource type filter"></div>
+    </section>
+
+    <div class="results-meta">
+      <span id="library-results-count">Loading TechyTopHat Library...</span>
+      <button id="reset-library-filters" type="button" class="link-btn hidden">Reset filters</button>
+    </div>
+
+    <section id="library-container" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Fresh prompts, workflows, and video kits added regularly.</p>
+    <p>TechyTopHat &copy; 2026</p>
+  </footer>
+
+  <div id="modal-root"></div>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/library.js" defer></script>
+</body>
+</html>

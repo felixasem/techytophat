@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#031010">
+  <title>TechyTopHat | AI Tools</title>
+  <meta name="description" content="Curated AI tools sorted by category and pricing inside the free TechyTopHat community.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Saira+Semi+Condensed:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/" aria-label="TechyTopHat home">
+        <span class="brand-mark" data-brand-mark data-size="30"></span>
+        <span>techytophat</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Main navigation">
+        <a class="nav-pill" href="/library">
+          <span>Library</span>
+          <span id="nav-library-count" class="pill-count">--</span>
+        </a>
+        <a class="nav-pill active" href="/tools" aria-current="page">
+          <span>AI Tools</span>
+          <span id="nav-tools-count" class="pill-count">--</span>
+        </a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+        <button id="member-menu-btn" type="button" class="member-pill" aria-label="Open member profile">Member</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <section class="page-hero">
+      <div class="page-hero-copy">
+        <span class="eyebrow">TechyTopHat Directory</span>
+        <h1 class="page-title">Curated AI Tools</h1>
+        <p class="page-desc">Every high-leverage AI tool, open-source repo, and builder stack sorted by category and transparent pricing.</p>
+      </div>
+      <div class="page-hero-actions">
+        <button id="open-submit-modal-btn" type="button" class="btn btn-primary">+ Submit a tool</button>
+      </div>
+    </section>
+
+    <section class="controls-panel" aria-label="Filter and search tools">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <label for="tools-search" class="sr-only">Search AI tools</label>
+          <input id="tools-search" type="search" class="search-input" placeholder="Search tools, tags, open-source stacks (e.g. n8n, ollama, rag)..." autocomplete="off">
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+
+        <label for="tools-sort" class="sr-only">Sort tools</label>
+        <select id="tools-sort" class="filter-select">
+          <option value="featured">Sort: Featured</option>
+          <option value="popular">Sort: Most Saved</option>
+          <option value="newest">Sort: Newest Drops</option>
+          <option value="name">Sort: A &rarr; Z</option>
+        </select>
+
+        <div class="view-toggle" role="group" aria-label="Layout view">
+          <button id="view-grid-btn" type="button" class="active">Cards</button>
+          <button id="view-table-btn" type="button">Table</button>
+        </div>
+      </div>
+
+      <div id="pricing-chips" class="chip-bar" role="group" aria-label="Pricing filter"></div>
+      <div id="category-chips" class="chip-bar" role="group" aria-label="Category filter"></div>
+    </section>
+
+    <div class="results-meta">
+      <span id="tools-results-count">Loading AI tools...</span>
+      <button id="reset-tools-filters" type="button" class="link-btn hidden">Reset filters</button>
+    </div>
+
+    <section id="tools-container" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Curated by builders, for builders. Verified links &amp; transparent pricing.</p>
+    <p>TechyTopHat &copy; 2026</p>
+  </footer>
+
+  <div id="modal-root"></div>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/tools.js" defer></script>
+</body>
+</html>
