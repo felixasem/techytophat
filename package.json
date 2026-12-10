@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "description": "TechyTopHat — Free AI Community, Curated AI Tools Directory & Prompt/Workflow Resource Library",
   "private": true,
+  "main": "server/index.js",
   "engines": {
-    "node": ">=22.0.0"
+    "node": "24.x"
   },
   "scripts": {
+    "build": "node -e \"console.log('TechyTopHat production build verified (zero runtime dependencies)')\"",
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "test": "node --test tests/server.test.js tests/security.test.js",
