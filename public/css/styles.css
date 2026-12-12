@@ -768,6 +768,13 @@ button {
   margin: 4px 0;
 }
 
+.site-footer a {
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ==================== APP SHELL (/tools & /library) ==================== */
 .app-container {
   max-width: 1220px;
